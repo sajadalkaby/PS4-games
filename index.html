@@ -67,21 +67,17 @@ card.className="game";
 const img=document.createElement("img");
 img.alt=g.name;
 img.loading="lazy";
+img.style.width="100%";
+img.style.height="190px";
+img.style.objectFit="cover";
+img.style.background="#30394c";
 
-const title=document.createElement("h3");
-title.textContent=g.name;
+img.onerror=()=>{
+ img.onerror=null;
+ img.src="https://placehold.co/400x600/1b2232/ffffff?text="+encodeURIComponent(g.name);
+};
 
-const url="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(g.name);
-
-fetch(url)
-.then(r=>r.json())
-.then(data=>{
- if(data.thumbnail && data.thumbnail.source){
-   img.src=data.thumbnail.source;
- }else{
-   img.style.display="none";
- }
-})
+img.src="https://placehold.co/400x600/1b2232/ffffff?text="+encodeURIComponent(g.name);
 .catch(()=>img.style.display="none");
  const btn=document.createElement("button");
  btn.textContent=selected.has(g.name)?"تم الاختيار ✓":"اختيار اللعبة";
