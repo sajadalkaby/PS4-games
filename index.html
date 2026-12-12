@@ -62,9 +62,17 @@ function render(){
  const q=document.getElementById("search").value.toLowerCase();
  games.filter(g=>(category==="الكل"||g.category===category)&&g.name.toLowerCase().includes(q)).forEach(g=>{
  const card=document.createElement("div");
- card.className="game";img.
-  loading="lazy";
+card.className="game";
+
+const img=document.createElement("img");
+img.alt=g.name;
+img.loading="lazy";
+
+const title=document.createElement("h3");
+title.textContent=g.name;
+
 const url="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(g.name+" video game")+"&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*";
+
 fetch(url).then(r=>r.json()).then(data=>{
  const pages=Object.values(data.query?.pages||{});
  if(pages[0]?.thumbnail?.source) img.src=pages[0].thumbnail.source;
