@@ -65,9 +65,14 @@ function render(){
  card.className="game";
  const img=document.createElement("img");
  img.alt=g.name;
- img.src="https://www.google.com/s2/favicons?domain=playstation.com&sz=128";
+ =playstation.com&sz=128";
  const title=document.createElement("h3");
- title.textContent=g.name;
+ img.loading="lazy";
+const url="https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(g.name+" video game")+"&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json&origin=*";
+fetch(url).then(r=>r.json()).then(data=>{
+ const pages=Object.values(data.query?.pages||{});
+ if(pages[0]?.thumbnail?.source) img.src=pages[0].thumbnail.source;
+});
  const btn=document.createElement("button");
  btn.textContent=selected.has(g.name)?"تم الاختيار ✓":"اختيار اللعبة";
  btn.className=selected.has(g.name)?"selected":"";
