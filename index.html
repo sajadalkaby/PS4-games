@@ -81,15 +81,26 @@ header h1 { color: #00aaff; }
 
 const selected = new Set();
 
+
 function showGames() {
+  const search = document.getElementById('search').value.toLowerCase();
+
   document.getElementById('games').innerHTML =
-  games.filter(g => g.name.includes(document.getElementById('search').value))
-  .map(g => `
-  <div class="game">
-    <img src="${g.image}" alt="${g.name}">
-    <h3>${g.name}</h3>
-    <button onclick="selectGame('${g.name}')">
-      ${selected.has(g.name) ? 'تم الاختيار ✓' : 'اختيار اللعبة'}
+    games.filter(g =>
+      g.name.toLowerCase().includes(search)
+    ).map((g, i) => `
+      <div class="game">
+        <div class="game-cover">
+          <h3>${g.name}</h3>
+        </div>
+        <p>${g.category}</p>
+        <button onclick="selectGame('${g.name.replace(/'/g, "\\'")}')">
+          ${selected.has(g.name) ? 'تم الاختيار ✓' : 'اختيار اللعبة'}
+        </button>
+      </div>
+    `).join('');
+}
+
     </button>
   </div>`).join('');
 }
