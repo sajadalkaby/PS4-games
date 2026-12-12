@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سجاد الكعبي - ألعاب PS4</title>
+<style>
+body {
+  margin: 0;
+  background: #10111b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  background: #191b2b;
+  padding: 25px;
+  text-align: center;
+}
+header h1 { color: #00aaff; }
+.search {
+  width: 85%;
+  padding: 14px;
+  margin: 20px auto;
+  display: block;
+  border-radius: 10px;
+  border: 0;
+}
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+  gap: 15px;
+  padding: 15px;
+}
+.game {
+  background: #202338;
+  padding: 10px;
+  border-radius: 12px;
+  text-align: center;
+}
+.game img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.game button {
+  background: #087cf0;
+  color: white;
+  border: 0;
+  padding: 10px;
+  border-radius: 8px;
+}
+#send {
+  display: block;
+  margin: 25px auto;
+  padding: 16px;
+  background: #159c54;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>سجاد الكعبي للإلكترونيات</h1>
+<p>معرض ألعاب PlayStation 4</p>
+</header>
+
+<input class="search" id="search" placeholder="ابحث عن لعبة...">
+
+<div class="games" id="games"></div>
+
+<button id="send" onclick="sendOrder()">
+إرسال الألعاب المختارة عبر واتساب
+</button>
+
+<script>
+const games = [];
+const selected = new Set();
+
+function showGames() {
+  document.getElementById('games').innerHTML =
+  games.filter(g => g.name.includes(document.getElementById('search').value))
+  .map(g => `
+  <div class="game">
+    <img src="${g.image}" alt="${g.name}">
+    <h3>${g.name}</h3>
+    <button onclick="selectGame('${g.name}')">
+      ${selected.has(g.name) ? 'تم الاختيار ✓' : 'اختيار اللعبة'}
+    </button>
+  </div>`).join('');
+}
+
+function selectGame(name) {
+  selected.has(name) ? selected.delete(name) : selected.add(name);
+  showGames();
+}
+
+function sendOrder() {
+  if (!selected.size) return alert('اختار لعبة أولاً');
+  const message = 'السلام عليكم، أريد الألعاب التالية:\n' +
+  [...selected].join('\n');
+  window.open('https://wa.me/9647837063160?text=' +
+  encodeURIComponent(message));
+}
+
+document.getElementById('search').oninput = showGames;
+showGames();
+</script>
+</body>
+</html>
