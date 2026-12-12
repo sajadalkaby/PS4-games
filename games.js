@@ -1,8 +1,9 @@
 
 const games = [
   // أكشن ومغامرات
-  {name:"God of War",category:"أكشن"},
-  {name:"God of War Ragnarök",category:"أكشن"},
+  {name:"God of War III",category:"أكشن",cover:"./covers/7ffddf98-a398-4bf1-98fc-bad1d833c70d.png"},
+{name:"God of War",category:"أكشن",cover:"./covers/f5e90977-530e-4803-8575-942bebac0744.jpg"},
+{name:"God of War Ragnarök",category:"أكشن",cover:"./covers/dc28f62b-e7cd-466e-b2d5-5ad95ed8bf46.jpg"},
   {name:"Marvel's Spider-Man",category:"أكشن"},
   {name:"Spider-Man: Miles Morales",category:"أكشن"},
   {name:"The Last of Us Remastered",category:"أكشن"},
