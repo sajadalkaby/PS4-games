@@ -3,123 +3,91 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سجاد الكعبي - ألعاب PS4</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجاد الكعبي للإلكترونيات | ألعاب PS4</title>
 <style>
-body {
-  margin: 0;
-  background: #10111b;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-header {
-  background: #191b2b;
-  padding: 25px;
-  text-align: center;
-}
-header h1 { color: #00aaff; }
-.search {
-  width: 85%;
-  padding: 14px;
-  margin: 20px auto;
-  display: block;
-  border-radius: 10px;
-  border: 0;
-}
-.games {
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
-  gap: 15px;
-  padding: 15px;
-}
-.game {
-  background: #202338;
-  padding: 10px;
-  border-radius: 12px;
-  text-align: center;
-}
-.game img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 8px;
-}
-.game button {
-  background: #087cf0;
-  color: white;
-  border: 0;
-  padding: 10px;
-  border-radius: 8px;
-}
-#send {
-  display: block;
-  margin: 25px auto;
-  padding: 16px;
-  background: #159c54;
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  font-size: 17px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#10131c;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:28px 12px;background:#191f30}
+header h1{color:#55b8ff;margin:8px}
+header p{color:#bbb}
+main{max-width:1100px;margin:auto;padding:18px}
+input{width:100%;padding:14px;border-radius:10px;border:0;margin-bottom:14px;font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button{border:0;border-radius:9px;padding:11px 15px;background:#26334b;color:white;cursor:pointer}
+button.active,button:hover{background:#087bd1}
+#games{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
+.game{background:#1b2232;border-radius:12px;overflow:hidden;text-align:center;padding-bottom:12px}
+.game img{width:100%;height:190px;object-fit:cover;background:#30394c}
+.game h3{font-size:14px;min-height:34px;padding:0 5px}
+.game button{background:#087bd1}
+.game button.selected{background:#16834a}
+#count{text-align:center;margin:18px}
+#send{display:block;background:#159b53;margin:15px auto;padding:15px 25px;font-size:17px}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
 <body>
 <header>
 <h1>سجاد الكعبي للإلكترونيات</h1>
-<p>معرض ألعاب PlayStation 4</p>
+<p>مركز ألعاب PlayStation 4</p>
 </header>
-
-<input class="search" id="search" placeholder="ابحث عن لعبة...">
-
-<div class="games" id="games"></div>
-
-<button id="send" onclick="sendOrder()">
-إرسال الألعاب المختارة عبر واتساب
-</button>
-
+<main>
+<input id="search" placeholder="ابحث عن لعبة...">
+<div class="filters" id="filters"></div>
+<div id="games"></div>
+<p id="count">الألعاب المختارة: 0</p>
+<button id="send">إرسال الاختيارات عبر WhatsApp</button>
+</main>
+<footer>سجاد الكعبي للإلكترونيات</footer>
 <script src="games.js"></script>
-
-const selected = new Set();
-
-
-function showGames() {
-  const search = document.getElementById('search').value.toLowerCase();
-
-  document.getElementById('games').innerHTML =
-    games.filter(g =>
-      g.name.toLowerCase().includes(search)
-    ).map((g, i) => `
-      <div class="game">
-        <div class="game-cover">
-          <h3>${g.name}</h3>
-        </div>
-        <p>${g.category}</p>
-        <button onclick="selectGame('${g.name.replace(/'/g, "\\'")}')">
-          ${selected.has(g.name) ? 'تم الاختيار ✓' : 'اختيار اللعبة'}
-        </button>
-      </div>
-    `).join('');
+<script>
+const selected=new Set();
+let category="الكل";
+const categories=["الكل",...new Set(games.map(g=>g.category))];
+const filters=document.getElementById("filters");
+const list=document.getElementById("games");
+function makeFilters(){
+ filters.innerHTML="";
+ categories.forEach(c=>{
+ let b=document.createElement("button");
+ b.textContent=c;
+ if(c===category)b.className="active";
+ b.onclick=()=>{category=c;makeFilters();render()};
+ filters.appendChild(b);
+ });
 }
-
-    </button>
-  </div>`).join('');
+function render(){
+ list.innerHTML="";
+ const q=document.getElementById("search").value.toLowerCase();
+ games.filter(g=>(category==="الكل"||g.category===category)&&g.name.toLowerCase().includes(q)).forEach(g=>{
+ const card=document.createElement("div");
+ card.className="game";
+ const img=document.createElement("img");
+ img.alt=g.name;
+ img.src="https://www.google.com/s2/favicons?domain=playstation.com&sz=128";
+ const title=document.createElement("h3");
+ title.textContent=g.name;
+ const btn=document.createElement("button");
+ btn.textContent=selected.has(g.name)?"تم الاختيار ✓":"اختيار اللعبة";
+ btn.className=selected.has(g.name)?"selected":"";
+ btn.onclick=()=>{
+ selected.has(g.name)?selected.delete(g.name):selected.add(g.name);
+ render();
+ };
+ card.append(img,title,btn);
+ list.appendChild(card);
+ });
+ document.getElementById("count").textContent="الألعاب المختارة: "+selected.size;
 }
-
-function selectGame(name) {
-  selected.has(name) ? selected.delete(name) : selected.add(name);
-  showGames();
-}
-
-function sendOrder() {
-  if (!selected.size) return alert('اختار لعبة أولاً');
-  const message = 'السلام عليكم، أريد الألعاب التالية:\n' +
-  [...selected].join('\n');
-  window.open('https://wa.me/9647837063160?text=' +
-  encodeURIComponent(message));
-}
-
-document.getElementById('search').oninput = showGames;
-showGames();
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("send").onclick=()=>{
+ if(!selected.size){alert("اختار لعبة واحدة على الأقل");return}
+ const msg="السلام عليكم، أريد الألعاب التالية:\n"+[...selected].join("\n");
+ location.href="https://wa.me/9647837063160?text="+encodeURIComponent(msg);
+};
+makeFilters();
+render();
 </script>
 </body>
 </html>
