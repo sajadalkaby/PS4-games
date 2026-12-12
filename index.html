@@ -75,7 +75,7 @@ img.onerror=()=>{
  img.onerror=null;
  img.src="https://placehold.co/400x600/1b2232/ffffff?text="+encodeURIComponent(g.name);
 };
-img.src="https://placehold.co/400x600/1b2232/ffffff?text="+encodeURIComponent(g.name);
+img.src=g.cover || ("https://placehold.co/400x600/1b2232/ffffff?text="+encodeURIComponent(g.name));
 
 const title=document.createElement("h3");
 title.textContent=g.name;
