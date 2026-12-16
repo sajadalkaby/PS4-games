@@ -52,4 +52,5 @@ const games = [
   {name:"Dragon Ball FighterZ",category:"قتال"},
   {name:"Crash Bandicoot N. Sane Trilogy",category:"عائلية"},
   {name:"LEGO Marvel Super Heroes",category:"عائلية"}
+
 ];
